@@ -132,6 +132,8 @@ export interface UserSkill {
 export interface MentorProfile {
   totalMenteesServed: number;
   avgRating: number | string | null;
+  ratingAvg?: number;
+  reviewCount?: number;
   id: string;
   userId: string;
   fullName: string;

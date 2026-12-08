@@ -97,6 +97,7 @@ export function MentorDashboardLayout({
     plans: t('tabPlans'),
     bookings: t('tabBookings'),
     messages: t('tabMessages'),
+    reviews: t('tabReviews'),
     mentees: tSidebar('menteesApplications') || 'Mentees & Applications',
   };
 

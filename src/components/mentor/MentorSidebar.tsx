@@ -16,11 +16,12 @@ import {
   Users,
   Calendar,
   MessageSquare,
+  Star,
 } from 'lucide-react';
 import type { MeResponse, MentorProfile } from '@/lib/types';
 import { useTranslations } from 'next-intl';
 
-export type MentorTab = 'overview' | 'profile' | 'skills' | 'availability' | 'plans' | 'bookings' | 'messages' | 'mentees';
+export type MentorTab = 'overview' | 'profile' | 'skills' | 'availability' | 'plans' | 'bookings' | 'messages' | 'reviews' | 'mentees';
 
 interface MentorSidebarProps {
   activeTab: MentorTab;
@@ -95,6 +96,12 @@ export const MentorSidebar: React.FC<MentorSidebarProps> = ({
       label: t('messages'),
       icon: MessageSquare,
       badge: unreadMessagesCount && unreadMessagesCount > 0 ? String(unreadMessagesCount) : undefined,
+    },
+    {
+      id: 'reviews' as MentorTab,
+      label: t('reviewsFeedback'),
+      icon: Star,
+      badge: profile?.reviewCount ? String(profile.reviewCount) : undefined,
     },
   ];
 

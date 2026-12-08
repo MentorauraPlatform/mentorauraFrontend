@@ -11,6 +11,7 @@ import { toast } from 'sonner';
 import type { MentorProfile, Skill, SkillLevel, Mentorship, MentorshipApplication } from '@/lib/types';
 import { messagingApi } from '@/lib/api/messaging';
 import { ChatView } from '@/components/messaging/ChatView';
+import { MentorDashboardReviews } from '@/components/reviews/MentorDashboardReviews';
 import { DisputeModal } from '@/components/modals/DisputeModal';
 import { MentorSidebar, MentorTab } from '@/components/mentor/MentorSidebar';
 import { MentorHeader } from '@/components/mentor/MentorHeader';
@@ -183,7 +184,7 @@ export default function MentorDashboardPage() {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
       const tabParam = params.get('tab') as MentorTab;
-      if (tabParam && ['overview', 'profile', 'skills', 'availability', 'plans', 'bookings', 'messages'].includes(tabParam)) {
+      if (tabParam && ['overview', 'profile', 'skills', 'availability', 'plans', 'bookings', 'messages', 'reviews'].includes(tabParam)) {
         setActiveTab(tabParam);
       }
     }
@@ -443,6 +444,7 @@ export default function MentorDashboardPage() {
     plans: t('tabPlans'),
     bookings: t('tabBookings'),
     messages: t('tabMessages'),
+    reviews: t('tabReviews'),
     mentees: tSub('menteesTitle') || 'Mentees',
   };
 
@@ -542,13 +544,21 @@ export default function MentorDashboardPage() {
                     </span>
                     <div className="flex items-center gap-1 mt-1">
                       <h2 className="text-2xl sm:text-3xl font-black text-[#172033]">
-                        {profile?.avgRating ? Number(profile.avgRating).toFixed(1) : '5.0'}
+                        {(profile?.ratingAvg ?? profile?.avgRating)
+                          ? Number(profile?.ratingAvg ?? profile?.avgRating).toFixed(1)
+                          : '0.0'}
                       </h2>
                       <Star className="w-5 h-5 fill-amber-400 text-amber-500 shrink-0" />
                     </div>
-                    <span className="text-[11px] font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-md mt-1 inline-block whitespace-nowrap flex-nowrap shrink-0">
-                      {t('menteesServed', { count: profile?.totalMenteesServed ?? activeMentorMentorships.length })}
-                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('reviews')}
+                      className="text-[11px] font-semibold text-amber-600 bg-amber-50 hover:bg-amber-100 px-2 py-0.5 rounded-md mt-1 inline-block whitespace-nowrap flex-nowrap shrink-0 transition-colors"
+                    >
+                      {profile?.reviewCount
+                        ? `${profile.reviewCount} ${profile.reviewCount === 1 ? 'review' : 'reviews'}`
+                        : t('menteesServed', { count: profile?.totalMenteesServed ?? activeMentorMentorships.length })}
+                    </button>
                   </div>
                   <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold shrink-0">
                     <Star className="w-6 h-6 shrink-0" />
@@ -979,6 +989,9 @@ export default function MentorDashboardPage() {
               <ChatView currentUserId={user.id} userRole="MENTOR" />
             </div>
           )}
+
+          {/* TAB 8: REVIEWS */}
+          {activeTab === 'reviews' && <MentorDashboardReviews />}
         </main>
       </div>
     </div>
